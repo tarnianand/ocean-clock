@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Clock</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Asimovian&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: red;
+            font-family: "Asimovian", sans-serif;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 50px;
+        }
+
+        .bubble {
+            position: fixed;
+            bottom: -80px;
+            border-radius: 50%;
+            border: 2px solid rgba(99, 188, 239, 0.6);
+            background: rgba(190, 240, 255, 0.8);
+            animation:
+                rise 8s ease-out forwards,
+                bob 4s ease-in-out 8s infinite alternate;
+        }
+
+        .bubble.special {
+            border-color: rgb(242, 154, 227);
+            background: rgb(246, 223, 227);
+            box-shadow: 0 0 20px 6px rgba(236, 180, 190, 0.7);
+        }
+
+        .bubble.settled {
+            transform: translateY(var(--rise));
+            animation: bob 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes rise {
+            from { transform: translateY(0); }
+            to   { transform: translateY(var(--rise)); }
+        }
+
+        @keyframes bob {
+            from { translate: 0 0; }
+            to   { translate: 0 -12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <p id="message">this is going to be a message</p>
+
+   <script>
+    const message = document.getElementById('message');
+    const element = document.body;
+
+    let bubbleCount = 0;
+    let lastHour = null;
+
+    function makeBubble(number, animate) {
+        const special = number % 15 === 0;
+        const size = special ? 120 : 30 + Math.random() * 40;
+        const rise = 100 + Math.random() * (window.innerHeight - size - 120);
+
+        const bubble = document.createElement('div');
+        bubble.classList.add('bubble');
+        if (special) bubble.classList.add('special');
+        if (!animate) bubble.classList.add('settled');
+
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * (window.innerWidth - size) + 'px';
+        bubble.style.setProperty('--rise', `-${rise}px`);
+
+        document.body.appendChild(bubble);
+    }
+
+    function updateBubbles(hours, minutes) {
+        if (hours !== lastHour) {
+            document.querySelectorAll('.bubble').forEach(b => b.remove());
+            bubbleCount = 0;
+            lastHour = hours;
+        }
+
+        while (bubbleCount < minutes) {
+            const animate = (minutes - bubbleCount === 1);
+            bubbleCount++;
+            makeBubble(bubbleCount, animate);
+        }
+    }
+
+    function updateClock() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+
+        if (hours < 1) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#000D14";
+        } else if (hours < 2) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#001F2E";
+        } else if (hours < 3) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#004060";
+        } else if (hours < 4) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#006BA0";
+        } else if (hours < 5) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#008DD4";
+        } else if (hours < 6) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#10ADFB";
+        } else if (hours < 7) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#ACE3FF";
+        } else if (hours < 8) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#C7ECFF";
+        } else if (hours < 9) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#9EDEFF";
+        } else if (hours < 10) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#90D9FE";
+        } else if (hours < 11) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#84D6FF";
+        } else if (hours < 12) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#65CBFF";
+        } else if (hours < 13) {
+            message.textContent = "Sunlit Zone";
+            element.style.backgroundColor = "#48C1FF";
+        } else if (hours < 14) {
+            message.textContent = "Open Waters";
+            element.style.backgroundColor = "#28B6FE";
+        } else if (hours < 15) {
+            message.textContent = "Open Waters";
+            element.style.backgroundColor = "#0CADFF";
+        } else if (hours < 16) {
+            message.textContent = "Open Waters";
+            element.style.backgroundColor = "#00A9FF";
+        } else if (hours < 17) {
+            message.textContent = "Open Waters";
+            element.style.backgroundColor = "#009EEF";
+        } else if (hours < 18) {
+            message.textContent = "Open Waters";
+            element.style.backgroundColor = "#0091DC";
+        } else if (hours < 19) {
+            message.textContent = "Twilight Zone";
+            element.style.backgroundColor = "#0087CC";
+        } else if (hours < 20) {
+            message.textContent = "Twilight Zone";
+            element.style.backgroundColor = "#0074B0";
+        } else if (hours < 21) {
+            message.textContent = "Twilight Zone";
+            element.style.backgroundColor = "#005C8A";
+        } else if (hours < 22) {
+            message.textContent = "Twilight Zone";
+            element.style.backgroundColor = "#005682";
+        } else if (hours < 23) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#003B58";
+        } else if (hours < 24) {
+            message.textContent = "Midnight Zone";
+            element.style.backgroundColor = "#002C42";
+        }
+
+        updateBubbles(hours, minutes);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
